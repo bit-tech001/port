@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-card-theme="studio-cream"] {
+  --theme-canvas: #f6f4ef;
+  --theme-card: #ffffff;
+  --theme-card-muted: #ebe6dd;
+  --theme-input-bg: #f9f7f3;
+  --theme-border: #e4dfd5;
+  --theme-border-strong: #111111;
+  --theme-ink: #111111;
+  --theme-ink-secondary: #3a3834;
+  --theme-ink-muted: #66625b;
+  --theme-accent: #ff5500;
+  --theme-cta-bg: #111111;
+  --theme-cta-ink: #ffffff;
+  --theme-card-shadow: 0 10px 30px rgba(17, 17, 17, 0.04);
+}
+
+[data-card-theme="obsidian-noir"] {
+  --theme-canvas: #111110;
+  --theme-card: #1b1a18;
+  --theme-card-muted: #262421;
+  --theme-input-bg: #151412;
+  --theme-border: #2e2c28;
+  --theme-border-strong: #f6f4ef;
+  --theme-ink: #f6f4ef;
+  --theme-ink-secondary: #d4cfc6;
+  --theme-ink-muted: #9b958b;
+  --theme-accent: #ff6a1a;
+  --theme-cta-bg: #f6f4ef;
+  --theme-cta-ink: #111111;
+  --theme-card-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+[data-card-theme="apricot-warm"] {
+  --theme-canvas: #fbf3ea;
+  --theme-card: #fffaf5;
+  --theme-card-muted: #f2e2d2;
+  --theme-input-bg: #fdf6ee;
+  --theme-border: #ead6c3;
+  --theme-border-strong: #1c1510;
+  --theme-ink: #1c1510;
+  --theme-ink-secondary: #493b31;
+  --theme-ink-muted: #786457;
+  --theme-accent: #e04d00;
+  --theme-cta-bg: #1c1510;
+  --theme-cta-ink: #fffaf5;
+  --theme-card-shadow: 0 10px 30px rgba(120, 62, 22, 0.06);
+}
+
+[data-card-theme="slate-mono"] {
+  --theme-canvas: #f2f4f7;
+  --theme-card: #ffffff;
+  --theme-card-muted: #e5e8ee;
+  --theme-input-bg: #f8f9fb;
+  --theme-border: #dce1e8;
+  --theme-border-strong: #0f172a;
+  --theme-ink: #0f172a;
+  --theme-ink-secondary: #334155;
+  --theme-ink-muted: #64748b;
+  --theme-accent: #2563eb;
+  --theme-cta-bg: #0f172a;
+  --theme-cta-ink: #ffffff;
+  --theme-card-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-label {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.themed-card {
+  background-color: var(--theme-card);
+  border: 1px solid var(--theme-border);
+  box-shadow: var(--theme-card-shadow);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.themed-card:hover {
+  border-color: var(--theme-border-strong);
+  transform: translateY(-2px);
+}
+
+/* Signature warm apricot halftone dot radial aura behind hero portrait */
+.hero-halftone-aura {
+  background-image:
+    radial-gradient(circle, rgba(235, 88, 16, 0.24) 1.35px, transparent 1.35px),
+    radial-gradient(ellipse 56% 54% at 50% 54%, rgba(255, 124, 42, 0.80) 0%, rgba(253, 168, 106, 0.62) 28%, rgba(251, 208, 172, 0.40) 50%, rgba(246, 244, 239, 0) 74%);
+  background-size: 11px 11px, 100% 100%;
+  background-position: center center, center center;
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 54%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.55) 66%, rgba(0, 0, 0, 0) 86%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 54%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.55) 66%, rgba(0, 0, 0, 0) 86%);
+  animation: auraBreathe 7s ease-in-out infinite;
+}
+
+[data-card-theme="slate-mono"] .hero-halftone-aura {
+  background-image:
+    radial-gradient(circle, rgba(37, 99, 235, 0.20) 1.35px, transparent 1.35px),
+    radial-gradient(ellipse 56% 54% at 50% 54%, rgba(96, 165, 250, 0.48) 0%, rgba(147, 197, 253, 0.34) 28%, rgba(219, 234, 254, 0.24) 50%, rgba(242, 244, 247, 0) 74%);
+}
+
+@keyframes heroFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes auraBreathe {
+  0%, 100% {
+    opacity: 0.90;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroFadeRise 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.8s ease-in-out infinite;
+}
+
+.animate-modal-in {
+  animation: modalRise 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes animatedListItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-list-item {
+  animation: animatedListItemIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Clean scroll-triggered reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-rise,
+  .animate-float-gentle,
+  .animate-modal-in,
+  .animate-list-item,
+  .hero-halftone-aura {
+    animation: none;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .themed-card:hover {
+    transform: none;
+  }
+}
+
+html.smooth-cursor-active,
+html.smooth-cursor-active * {
+  cursor: none !important;
+}
